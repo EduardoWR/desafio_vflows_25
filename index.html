@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8' lang="pt-br">
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Cadastro Fornecedor/Produto</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='css/style.css'>
+</head>
+<body>
+    <main>
+        <h1 class="title_h1">Cadastro Fornecedor/Produto</h1>
+        <form id="meuFormulario">
+        <section class="form">
+            <h2 class="title_form">Dados do Fornecedor</h2>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="razao_social" class="label">Razão Social</label>
+                        <input type="text" name="razao_social" id="razao_social" class="input" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="cnpj" class="label">CNPJ</label>
+                        <input type="text" name="cnpj" id="cnpj" class="input" placeholder="00.000.000/0000-00" required>
+                    </div>
+                </div>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="nome_fantasia" class="label">Nome Fantasia</label>
+                        <input type="text" name="nome_fantasia" id="nome_fantasia" class="input" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="inscricao_estadual" class="label">Inscrição Estadual</label>
+                        <input type="text" name="inscricao_estadual" id="inscricao_estadual" class="input">
+                    </div>
+                </div>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="cep" class="label">CEP</label>
+                        <input type="text" maxlength="9" name="cep" id="cep" class="input" placeholder="00000-000" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="inscricao_municipal" class="label">Inscrição Municipal</label>
+                        <input type="text" name="inscricao_municipal" id="inscricao_municipal" class="input" placeholder="Digite a IM">
+                    </div>
+                </div>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="endereco" class="label">Endereço</label>
+                        <input type="text" name="endereco" id="endereco" class="input" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="numero" class="label">Número</label>
+                        <input type="text" name="numero" id="numero" class="input" required>
+                    </div>
+                </div>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="complemento" class="label">Complemento</label>
+                        <input type="text" name="complemento" id="complemento" class="input">
+                    </div>
+                </div>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="bairro" class="label">Bairro</label>
+                        <input type="text" name="bairro" id="bairro" class="input" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="municipio" class="label">Município</label>
+                        <input type="text" name="municipio" id="municipio" class="input" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="estado" class="label">Estado</label>
+                        <input type="text" name="estado" id="estado" class="input" required>
+                    </div>
+                </div>
+                <div class="div_area">
+                    <div class="div_input">
+                        <label for="nome_contato" class="label">Nome do Contato</label>
+                        <input type="text" name="nome_contato" id="nome_contato" class="input" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="telefone_contato" class="label">Telefone</label>
+                        <input type="text" name="telefone_contato" id="telefone_contato" class="input" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <div class="div_input">
+                        <label for="email_contato" class="label">Email</label>
+                        <input type="email" name="email_contato" id="email_contato" class="input" placeholder="exemplo@dominio.com" required>
+                    </div>
+                </div>
+        </section>
+        <section class="form">
+            <h2 class="title_form">Produtos</h2>
+            <ul id="lista_produtos"></ul>
+                <article class="item"> 
+                    <button class="btn_lixeira" type="button" onclick="limparCampos()"><img src="assets/img/icons8-trash-can-64.png" alt="Lixeira"></button>
+                    <fieldset class="fieldset_produto">
+                        <legend class="legend">Produto - X </legend>
+                        <img src="assets/img/icons8-caixa-100.png" alt="icone-caixa" class="icone-caixa">
+                        <div class="div_container_item">
+                            <div class="div_area">
+                                <div class="div_input">
+                                    <label for="descricaoProduto" class="label">Descrição</label>
+                                    <input type="text" name="descricaoProduto" id="descricaoProduto" class="input">
+                                </div>
+                            </div>
+                            <div class="div_area">
+                                <div class="div_input">
+                                    <label for="und_medida" class="label">UND.Medida</label>
+                                    <input type="text" name="und_medida" id="und_medida" class="input">
+                                </div>
+                                <div class="div_input">
+                                    <label for="qtde_estoque" class="label">QTDE. em Estoque</label>
+                                    <input type="number" name="qtde_estoque" id="qtde_estoque" class="input">
+                                </div>
+                                <div class="div_input">
+                                    <label for="valor_unitario" class="label">Valor Unitario</label>
+                                    <input type="number" name="valor_unitario" id="valor_unitario" class="input">
+                                </div>
+                                <div class="div_input">
+                                    <label for="valor_total" class="label">Valor Total</label>
+                                    <input type="number" name="valor_total" id="valor_total" disabled class="input">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </article>
+            <button class="btn" id="btn_add_produto">Adicionar Produto</button>
+        </section>
+
+        <section class="form">
+            <h2 class="title_form">Anexos</h2>
+            <fieldset>
+                <legend class="legend">Lista de Itens</legend>
+                <ul class="list-itens" id="lista_anexo"></ul>
+            </fieldset>
+            <input type="file" id="input_anexo">
+            <button class="btn" id="btn_add_anexo" >Adicionar Anexo</button>
+        </section>
+
+    <button class="btn" type="submit">Salvar Fornecedor</button>
+    <dialog id="erro-dialog">
+        <p id="erro-msg">CEP não localizado</p>
+        <button id="fechar-dialog" type="button">Fechar</button>
+    </dialog>
+</form>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/cep.js"></script>
+    <script src="js/produtos.js"></script>
+    <script src="js/anexo.js"></script>
+    
+</body> 
+</html>
